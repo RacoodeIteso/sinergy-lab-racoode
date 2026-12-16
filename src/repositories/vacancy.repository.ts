@@ -26,7 +26,17 @@ export async function getVacanciesByProject(project_id: number): Promise<Vacancy
   }
   return data as Vacancy[];
 }
-
+export async function getAllVacancies(): Promise<Vacancy[]> {
+  const { data, error } = await db
+    .from('vacancies')
+    .select('*')
+    .order('created_at', { ascending: false });
+  if (error) {
+    console.error('Error fetching all vacancies:', error);
+    return [];
+  }
+  return data as Vacancy[];
+}
 export async function getVacancyById(id: number): Promise<Vacancy | undefined> {
   const result = await db
     .from('vacancies')
@@ -64,16 +74,24 @@ export async function updateVacancy(id: number, data: Partial<Vacancy>): Promise
   return result.data as Vacancy | undefined;
 }
 
-export async function deleteVacancy(id: number): Promise<boolean> {
+
+export async function deleteVacancy(
+  id: number
+): Promise<boolean | 'conflict'> {
   const { data, error } = await db
     .from('vacancies')
     .delete()
     .eq('id', id)
     .select()
     .maybeSingle();
+
   if (error) {
-    console.error('Error deleting vacancy:', error);
-    return false;
+    if (error.code === '23503') {
+      return 'conflict';
+    }
+
+    throw error;
   }
+
   return !!data;
 }

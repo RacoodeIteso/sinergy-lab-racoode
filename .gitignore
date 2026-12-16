@@ -12,6 +12,7 @@
 
 # testing
 /coverage
+k6-summary.json
 
 # next.js
 /.next/
@@ -39,3 +40,7 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# SonarQube
+.scannerwork/
+.sonar/

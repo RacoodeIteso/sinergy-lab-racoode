@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 
 const DEFAULT_ALLOWED_ORIGINS = [
   'http://localhost:3000',

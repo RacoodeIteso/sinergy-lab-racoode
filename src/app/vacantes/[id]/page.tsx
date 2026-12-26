@@ -1,6 +1,7 @@
 'use client';
 
-import React, { Suspense, useEffect, useMemo, useRef, useState } from 'react';
+import type React from 'react';
+import { Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Button } from '../../../components/Button';
 import { StatusBadge } from '../../../components/StatusBadge';
@@ -87,7 +88,7 @@ function DetalleVacanteContent() {
         const raw = await res.json();
         const item = raw?.data ?? raw;
 
-        if (!item || !item.id) {
+        if (!item?.id) {
           if (active) {
             setVacante(null);
             setNotFound(true);

@@ -1,4 +1,4 @@
-import { Notification } from '../repositories/notification.repository';
+import type { Notification } from '../repositories/notification.repository';
 import { getNotificationsByRecipient, markNotificationAsRead, createNotification } from '../repositories/notification.repository';
 
 export class NotificationService {

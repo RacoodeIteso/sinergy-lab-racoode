@@ -1,5 +1,5 @@
 import {
-  ProjectMember,
+  type ProjectMember,
   getProjectMembersByProject,
   getProjectMembersByProfile,
   getProjectMemberByProjectAndProfile,

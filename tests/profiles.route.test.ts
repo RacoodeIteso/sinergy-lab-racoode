@@ -12,9 +12,7 @@ const getAuthenticatedUserMock = (
 ).getAuthenticatedUser;
 
 vi.mock('../src/services/profile.service', () => ({
-  ProfileService: vi.fn(function () {
-    return serviceMock;
-  }),
+  ProfileService: vi.fn(function () { return serviceMock; }),
 }));
 
 import { GET, POST } from '../src/app/api/profiles/route';

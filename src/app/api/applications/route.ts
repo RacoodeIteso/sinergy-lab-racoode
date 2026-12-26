@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { ApplicationService } from '../../../services/application.service';
 import { NotificationService } from '../../../services/notification.service';
 import type { Application } from '../../../repositories/application.repository';

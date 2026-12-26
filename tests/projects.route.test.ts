@@ -9,9 +9,7 @@ vi.mock('../src/lib/supabase', () => ({
 }));
 
 vi.mock('../src/services/project.service', () => ({
-  ProjectService: vi.fn(function () {
-    return serviceMock;
-  }),
+  ProjectService: vi.fn(function () { return serviceMock; }),
 }));
 
 import { GET, POST } from '../src/app/api/projects/route';

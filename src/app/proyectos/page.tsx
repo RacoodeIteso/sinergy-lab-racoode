@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Button } from '../../components/Button';
 import { ProjectCard } from '../../components/ProjectCard';
 
@@ -59,9 +59,9 @@ export default function ProyectosPage() {
 
         const projData: RawProject[] = projRes.ok ? await projRes.json() : [];
         const vacData: RawVacancy[] =
-          vacRes && vacRes.ok ? await vacRes.json() : [];
+          vacRes?.ok ? await vacRes.json() : [];
         const profData: RawProfile[] =
-          profRes && profRes.ok ? await profRes.json() : [];
+          profRes?.ok ? await profRes.json() : [];
 
         const profilesMap = new Map<string, string>();
         if (Array.isArray(profData)) {

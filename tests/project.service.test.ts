@@ -15,8 +15,8 @@ vi.mock('../src/utils/logger', () => ({
   logError: vi.fn(),
 }));
 
-const mocked = vi.mocked(projectRepository);
-const mockedLogger = vi.mocked(logger);
+const _mocked = vi.mocked(projectRepository);
+const _mockedLogger = vi.mocked(logger);
 
 const project = {
   id: 1,

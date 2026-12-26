@@ -1,6 +1,6 @@
-import { Skill } from '../repositories/skill.repository';
+import type { Skill } from '../repositories/skill.repository';
 import { getSkills, getSkillById, createSkill, updateSkill, deleteSkill } from '../repositories/skill.repository';
-import { SkillDto } from '../dtos/skill.dto';
+import type { SkillDto } from '../dtos/skill.dto';
 
 export class SkillService {
   async getAll(): Promise<Skill[]> {

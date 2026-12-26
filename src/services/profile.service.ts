@@ -1,4 +1,4 @@
-import { Profile } from '../repositories/profile.repository';
+import type { Profile } from '../repositories/profile.repository';
 import { getProfiles, getProfileById, createProfile, updateProfile, deleteProfile } from '../repositories/profile.repository';
 
 export class ProfileService {

@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState } from 'react';
+import { useEffect, useState } from 'react';
 import { VacancyCard } from '../../components/VacancyCard';
 
 interface RawVacancy {
@@ -70,9 +70,9 @@ export default function VacantesPage() {
         const vacData: RawVacancy[] = vacRes.ok ? await vacRes.json() : [];
         const projData: RawProject[] = projRes.ok ? await projRes.json() : [];
         const carData: RawCareer[] =
-          carRes && carRes.ok ? await carRes.json() : [];
+          carRes?.ok ? await carRes.json() : [];
         const profData: RawProfile[] =
-          profRes && profRes.ok ? await profRes.json() : [];
+          profRes?.ok ? await profRes.json() : [];
 
         const projectsMap = new Map<number, RawProject>();
         if (Array.isArray(projData)) {

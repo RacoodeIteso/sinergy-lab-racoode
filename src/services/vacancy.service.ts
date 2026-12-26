@@ -1,4 +1,4 @@
-import { Vacancy } from '../repositories/vacancy.repository';
+import type { Vacancy } from '../repositories/vacancy.repository';
 import {
   getAllVacancies,
   getVacanciesByProject,

@@ -1,4 +1,4 @@
-import {Project, NewProject } from '../models/projects';
+import type {Project, NewProject } from '../models/projects';
 import { 
   getProjects, 
   getProjectById, 

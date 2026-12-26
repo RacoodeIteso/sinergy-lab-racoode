@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { ProjectService } from '../../../services/project.service';
 import { NotificationService } from '../../../services/notification.service';
 import type { NewProject } from '../../../models/projects';

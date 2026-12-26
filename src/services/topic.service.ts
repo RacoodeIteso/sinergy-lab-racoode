@@ -1,4 +1,4 @@
-import { Topic } from '../repositories/topic.repository';
+import type { Topic } from '../repositories/topic.repository';
 import { getTopics, getTopicById, createTopic, updateTopic, deleteTopic } from '../repositories/topic.repository';
 
 export class TopicService {

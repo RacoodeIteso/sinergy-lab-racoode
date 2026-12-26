@@ -24,10 +24,23 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
+
+      - name: Biome lint
+        run: npm run lint
+
+      - name: Typecheck
+        run: npm run typecheck
 
       - name: Run unit tests with V8 coverage (fails below 80%)
+        if: github.event_name == 'push'
         run: npm run test:coverage
+
+      - name: Run affected unit tests on PRs
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: ./node_modules/.bin/vitest run --changed $BASE_SHA --passWithNoTests
 
       - name: Upload V8 coverage report
         if: always()

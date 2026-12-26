@@ -23,4 +23,5 @@ Pipeline was stabilized with minimal code changes; the items below are tracked d
 
 ## Infra
 - SonarCloud runs via the GitHub app integration (no workflow needed); local SonarQube compose files remain for manual scans.
+- SonarCloud project `WaffleAtomico_sinergy-lab-racoode` is ALM-bound to the pre-transfer repo path. After the move to `RacoodeIteso/sinergy-lab-racoode`, PR scans fail with `Something went wrong while trying to get the pullrequest`. Fix in SonarCloud (project administration): rebind the project to `RacoodeIteso/sinergy-lab-racoode`. Keeping the project key preserves history; no code change can fix the binding.
 - Kubernetes deployment is out of scope; the standalone Docker image is the prerequisite.

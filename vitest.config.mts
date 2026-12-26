@@ -21,6 +21,7 @@ export default defineConfig({
         'src/**/*.d.ts',
         'src/app/**', // Next.js pages, layouts and API route wiring
         'src/types/**', // ambient type declarations only
+        'src/models/**', // type-only model declarations (imported with `import type`)
       ],
       // The pipeline fails when any metric drops below 80%.
       thresholds: {

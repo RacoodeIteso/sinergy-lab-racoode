@@ -24,10 +24,9 @@ jobs:
           cache: 'npm'
 
       - name: Install dependencies
-        run: npm ci
+        run: npm ci --ignore-scripts
 
-      - name: Run Linter
-        run: npm run lint
+      # Biome lint runs once, in tests.yml — not repeated here.
 
       - name: Run Tests
         run: npm test

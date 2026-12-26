@@ -1,6 +1,7 @@
 'use client';
 
-import React, { Suspense, useEffect, useState } from 'react';
+import type React from 'react';
+import { Suspense, useEffect, useState } from 'react';
 import { useParams } from 'next/navigation';
 import { Button } from '../../../components/Button';
 import { StatusBadge } from '../../../components/StatusBadge';
@@ -50,7 +51,7 @@ function DetalleProyectoContent() {
   const [liderNombre, setLiderNombre] = useState<string>('Líder de Proyecto');
   const [loading, setLoading] = useState(true);
   const [notFound, setNotFound] = useState(false);
-  const [reloadKey, setReloadKey] = useState(0);
+  const [_reloadKey, setReloadKey] = useState(0);
 
   // Estado del formulario para agregar vacante (solo líder aprobado)
   const [mostrarFormVacante, setMostrarFormVacante] = useState(false);
@@ -98,7 +99,7 @@ function DetalleProyectoContent() {
           if (active) setVacantes(Array.isArray(vacData) ? vacData : []);
         }
 
-        if (carRes && carRes.ok) {
+        if (carRes?.ok) {
           const carData = await carRes.json();
           if (active) setCarreras(Array.isArray(carData) ? carData : []);
         }
@@ -126,7 +127,7 @@ function DetalleProyectoContent() {
     return () => {
       active = false;
     };
-  }, [id, userId, userName, reloadKey]);
+  }, [id, userId, userName]);
 
   const handleCrearVacante = async (e: React.FormEvent) => {
     e.preventDefault();

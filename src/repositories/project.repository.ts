@@ -1,5 +1,5 @@
 import { db } from '../lib/supabase';
-import { NewProject, Project } from '../models/projects';
+import type { NewProject, Project } from '../models/projects';
 
 export async function getProjects(limit: number = 10, offset: number = 0): Promise<Project[]> {
   const { data, error } = await db.from('projects').select().range(offset, offset + limit - 1);

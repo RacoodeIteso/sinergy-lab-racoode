@@ -41,7 +41,7 @@ jobs:
       - name: Start Next.js server
         run: |
           nohup npm run start > next-start.log 2>&1 &
-          npx --yes wait-on http://localhost:3000 --timeout 60000
+          for i in $(seq 1 30); do curl -sf http://localhost:3000 >/dev/null && break; sleep 2; done
       - name: Post running scan status
         if: github.event_name == 'pull_request'
         uses: actions/github-script@v7

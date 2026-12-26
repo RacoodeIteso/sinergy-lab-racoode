@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { TopicService } from '@/src/services/topic.service';
 import { getAuthContext, forbidden, unauthorized } from '@/src/lib/auth';
 import * as logger from '@/src/utils/logger';

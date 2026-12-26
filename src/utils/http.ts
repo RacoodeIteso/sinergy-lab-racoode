@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import * as logger from './logger';
 
 export function internalServerError(context: string, error: unknown) {
@@ -35,5 +35,5 @@ export async function readUpdateBody<T>(
   const data = { ...body } as Record<string, unknown>;
   delete data.id;
   for (const field of immutable) delete data[field];
-  return Object.keys(data).length > 0 ? (data as unknown as Partial<T>) : null;
+  return Object.keys(data).length > 0 ? (data as Partial<T>) : null;
 }

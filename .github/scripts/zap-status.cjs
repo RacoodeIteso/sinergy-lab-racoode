@@ -1,5 +1,5 @@
 /* eslint-disable @typescript-eslint/no-require-imports -- required by actions/github-script */
-const fs = require('fs');
+const fs = require('node:fs');
 
 const MARKER = '<!-- owasp-zap-status-comment -->';
 const RISK_CODES = { 3: 'High', 2: 'Medium', 1: 'Low', 0: 'Informational' };

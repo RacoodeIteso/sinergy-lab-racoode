@@ -84,7 +84,7 @@ function renderOperation(path: string, item: PathItem, method: Method, op: Opera
 }
 
 export function GET() {
-  const spec = buildOpenApiDocument() as unknown as Spec;
+  const spec = JSON.parse(JSON.stringify(buildOpenApiDocument())) as Spec;
 
   const byTag = new Map<string, string[]>();
   for (const [path, item] of Object.entries(spec.paths)) {

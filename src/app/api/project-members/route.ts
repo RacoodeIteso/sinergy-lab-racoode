@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { ProjectMemberService } from '../../../services/project-member.service';
 import { ProjectService } from '../../../services/project.service';
 import { getAuthContext, forbidden, unauthorized } from '../../../lib/auth';

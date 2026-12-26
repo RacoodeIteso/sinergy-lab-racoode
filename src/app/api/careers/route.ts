@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { CareerService } from '../../../services/career.service';
 import { getAuthContext, forbidden, unauthorized } from '../../../lib/auth';
 import * as logger from '../../../utils/logger';

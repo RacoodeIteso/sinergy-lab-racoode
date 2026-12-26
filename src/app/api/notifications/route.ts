@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { NotificationService } from '../../../services/notification.service';
 import { getAuthContext, forbidden, unauthorized } from '../../../lib/auth';
 import { isValidPositiveNumber } from '../../../utils/validation';

@@ -44,3 +44,8 @@ next-env.d.ts
 # SonarQube
 .scannerwork/
 .sonar/
+graphify-out/
+reports/
+.stryker-tmp/
+playwright-report/
+test-results/

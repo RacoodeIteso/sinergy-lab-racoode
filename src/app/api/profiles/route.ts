@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { ProfileService } from '../../../services/profile.service';
 import type { Profile } from '../../../repositories/profile.repository';
 import {

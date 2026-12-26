@@ -1,4 +1,4 @@
-import { NextRequest, NextResponse } from 'next/server';
+import { type NextRequest, NextResponse } from 'next/server';
 import { ProjectService } from '../../../../services/project.service';
 import { getAuthContext, forbidden, unauthorized } from '../../../../lib/auth';
 import * as logger from '../../../../utils/logger';
@@ -59,7 +59,7 @@ export async function PATCH(
 }
 
 export async function DELETE(
-  request: NextRequest,
+  _request: NextRequest,
   { params }: { params: Promise<{ id: string }> }
 ) {
   try {

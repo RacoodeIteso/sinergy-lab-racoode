@@ -1,6 +1,6 @@
-import { Career } from '../repositories/career.repository';
+import type { Career } from '../repositories/career.repository';
 import { getCareers, getCareerById, createCareer, updateCareer, deleteCareer } from '../repositories/career.repository';
-import { CareerDto } from '../dtos/career.dto';
+import type { CareerDto } from '../dtos/career.dto';
 
 export class CareerService {
   async getAll(): Promise<Career[]> {

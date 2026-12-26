@@ -1,5 +1,5 @@
-import React from 'react';
-import { StatusBadge, StatusType } from './StatusBadge';
+
+import { StatusBadge, type StatusType } from './StatusBadge';
 import { Button } from './Button';
 
 export interface ProjectCardProps {

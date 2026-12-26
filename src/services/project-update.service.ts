@@ -1,4 +1,4 @@
-import { ProjectUpdate } from '../repositories/project-update.repository';
+import type { ProjectUpdate } from '../repositories/project-update.repository';
 import { getProjectUpdatesByProject, createProjectUpdate, deleteProjectUpdate } from '../repositories/project-update.repository';
 
 export class ProjectUpdateService {
